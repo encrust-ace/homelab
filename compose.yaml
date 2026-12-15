@@ -43,3 +43,12 @@ services:
     restart: unless-stopped
     network_mode: host
     command: tunnel --no-autoupdate run --token ${CLOUDFLARED_TUNNEL_TOKEN}
+  
+  ledfx:
+    container_name: ledfx
+    image: ghcr.io/ledfx/ledfx:latest
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./ledfx/config:/home/ledfx/ledfx-config:rw
+
