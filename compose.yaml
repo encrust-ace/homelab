@@ -43,7 +43,19 @@ services:
     restart: unless-stopped
     network_mode: host
     command: tunnel --no-autoupdate run --token ${CLOUDFLARED_TUNNEL_TOKEN}
-  
+
+  music-assistant:
+    container_name: musicassistant
+    image: ghcr.io/music-assistant/server:latest
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Kolkata
+      LOG_LEVEL: info
+    volumes:
+      - ./music-assistant/data:/data
+      - ./media/music:/media:ro
+    network_mode: host
+
   ledfx:
     container_name: ledfx
     image: ghcr.io/ledfx/ledfx:latest
@@ -51,4 +63,3 @@ services:
     network_mode: host
     volumes:
       - ./ledfx/config:/home/ledfx/ledfx-config:rw
-
